@@ -1,0 +1,32 @@
+{
+  "name": "dafler-proyecto-4",
+  "version": "1.0.0",
+  "description": "Aplicación full stack del tándem lingüístico: frontend + GraphQL + Mongoose + Socket.io (Producto 4, FP.450)",
+  "type": "module",
+  "private": true,
+  "author": "Grupo Dafler",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "dev": "node --watch src/index.js",
+    "dev:debug": "node --inspect --watch src/index.js",
+    "start": "node src/index.js",
+    "test": "node --test --test-concurrency=1 \"test/**/*.test.js\""
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "graphql": "^16.15.0",
+    "graphql-http": "^1.23.1",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.13.2",
+    "socket.io": "^4.8.4"
+  },
+  "devDependencies": {
+    "mongodb-memory-server": "^11.4.0",
+    "socket.io-client": "^4.8.4"
+  }
+}
