@@ -1,4 +1,5 @@
 import "dotenv/config";
+import { randomBytes } from "node:crypto";
 
 /**
  * Configuración central de la aplicación.
@@ -15,13 +16,13 @@ const config = {
         password: process.env.MONGODB_PASSWORD || undefined
     },
     jwt: {
-        secret: process.env.JWT_SECRET ?? "dafler-secreto-desarrollo",
+        secret: process.env.JWT_SECRET || randomBytes(32).toString("hex"),
         expiresIn: process.env.JWT_EXPIRES_IN ?? "2h"
     }
 };
 
 if (!process.env.JWT_SECRET) {
-    console.warn("JWT_SECRET no definido: se usa el secreto por defecto (solo para desarrollo).");
+    console.warn("JWT_SECRET no definido: las sesiones caducarán al reiniciar.");
 }
 
 export default config;

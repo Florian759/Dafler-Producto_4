@@ -1,4 +1,5 @@
 import express from "express";
+import { authenticate, login, logout } from "./controllers/authController.js";
 import { AppError, fromMongoose, notFound } from "./utils/AppError.js";
 
 export function createApp() {
@@ -7,6 +8,17 @@ export function createApp() {
     app.use(express.static("public"));
     app.use(express.json({ limit: "64kb" }));
     app.get("/api/health", (req, res) => res.json({ ok: true }));
+
+    app.use((req, res, next) => {
+        res.set("Cache-Control", "no-store");
+        next();
+    });
+    app.post("/api/auth/login", async (req, res) => res.json(await login(req.body)));
+    app.get("/api/auth/session", authenticate, (req, res) => {
+        const { user, name, email, role, expiresAt } = req.session;
+        res.json({ user: { id: user, name, email, role }, expiresAt });
+    });
+    app.post("/api/auth/logout", authenticate, logout);
 
     app.use((req, res, next) => next(notFound("Ruta desconocida.")));
     app.use((err, req, res, next) => {
