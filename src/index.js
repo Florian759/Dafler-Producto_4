@@ -13,7 +13,7 @@ try {
     console.log(`Dafler en ${protocol}://${config.host}:${server.address().port}`);
 
     function shutdown() {
-        server.close(() => closeDB());
+        server.sockets.close().then(closeDB);
     }
     process.once("SIGINT", shutdown);
     process.once("SIGTERM", shutdown);

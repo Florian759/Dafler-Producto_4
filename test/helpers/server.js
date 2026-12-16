@@ -12,7 +12,7 @@ export async function start(t) {
     const mongo = await MongoMemoryServer.create();
     const server = createServer();
     t.after(async () => {
-        server.close();
+        await server.sockets.close();
         await closeDB();
         await mongo.stop();
     });

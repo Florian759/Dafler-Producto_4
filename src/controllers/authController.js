@@ -44,5 +44,6 @@ export async function authenticate(req, res, next) {
 
 export async function logout(req, res) {
     await Session.deleteOne({ _id: req.session._id });
+    req.app.locals.sockets.disconnectSession(req.session.id);
     res.sendStatus(204);
 }

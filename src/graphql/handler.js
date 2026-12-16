@@ -7,7 +7,7 @@ import { AppError, fromMongoose } from "../utils/AppError.js";
 export const graphql = createHandler({
     schema,
     rootValue: resolvers,
-    context: ({ raw }) => ({ session: raw.session }),
+    context: ({ raw }) => ({ session: raw.session, sockets: raw.app.locals.sockets }),
     formatError(error) {
         if (!error.path) return error;
         const cause = fromMongoose(error.originalError ?? error);
