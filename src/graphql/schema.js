@@ -29,7 +29,65 @@ export const schema = buildSchema(`
         role: Role
     }
 
+    type Exchange {
+        id: ID!
+        service: String!
+        lang: String!
+        level: String!
+        type: String!
+        user: String!
+        email: String!
+        title: String!
+        description: String!
+        date: String!
+    }
+
+    type Selection {
+        email: String!
+        exchanges: [Exchange!]!
+    }
+
+    type LangStats {
+        lang: String!
+        offers: Int!
+        petitions: Int!
+    }
+
+    input ExchangeFilter {
+        service: String
+        lang: String
+        level: String
+        type: String
+        user: String
+        email: String
+    }
+
+    input ExchangeInput {
+        service: String!
+        lang: String!
+        level: String!
+        type: String!
+        title: String!
+        description: String!
+        date: String
+        email: String
+    }
+
+    input ExchangeUpdateInput {
+        service: String
+        lang: String
+        level: String
+        type: String
+        title: String
+        description: String
+        date: String
+    }
+
     type Query {
+        exchanges(filter: ExchangeFilter): [Exchange!]!
+        exchange(id: ID!): Exchange
+        selection(email: String): Selection!
+        stats: [LangStats!]!
         me: User!
         users: [User!]!
         user(id: ID!): User
@@ -37,6 +95,10 @@ export const schema = buildSchema(`
     }
 
     type Mutation {
+        createExchange(input: ExchangeInput!): Exchange!
+        updateExchange(id: ID!, input: ExchangeUpdateInput!): Exchange!
+        removeExchange(id: ID!): Boolean!
+        setSelection(exchangeIds: [ID!]!, email: String): Selection!
         createUser(input: UserInput!): User!
         updateUser(id: ID!, input: UserUpdateInput!): User!
         removeUser(id: ID!): Boolean!
