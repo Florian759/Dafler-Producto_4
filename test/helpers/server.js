@@ -32,5 +32,9 @@ export async function start(t) {
         return response.json();
     }
 
-    return { url, request, login };
+    async function gql(token, query, variables) {
+        return (await request("/graphql", token, { query, variables })).json();
+    }
+
+    return { url, request, login, gql };
 }

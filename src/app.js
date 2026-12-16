@@ -1,4 +1,5 @@
 import express from "express";
+import { graphql } from "./graphql/handler.js";
 import { authenticate, login, logout } from "./controllers/authController.js";
 import { AppError, fromMongoose, notFound } from "./utils/AppError.js";
 
@@ -19,6 +20,7 @@ export function createApp() {
         res.json({ user: { id: user, name, email, role }, expiresAt });
     });
     app.post("/api/auth/logout", authenticate, logout);
+    app.post("/graphql", authenticate, graphql);
 
     app.use((req, res, next) => next(notFound("Ruta desconocida.")));
     app.use((err, req, res, next) => {
