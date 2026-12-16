@@ -5,6 +5,7 @@ import "dotenv/config";
  * Cada valor se lee del archivo .env (o del entorno) y, si no existe, se usa el valor por defecto.
  */
 const config = {
+    https: { key: process.env.HTTPS_KEY, cert: process.env.HTTPS_CERT },
     host: process.env.HOST ?? "localhost",
     port: Number(process.env.PORT ?? 4000),
     mongo: {
