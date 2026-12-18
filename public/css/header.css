@@ -1,0 +1,117 @@
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+
+    width: 100%;
+    min-height: 56px;
+    height: 7vh;
+    padding: 0 1.5rem;
+
+    background-color: var(--element-background-color);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* Parte del logo del header (izquierda) */
+.logo-box a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* Parte de los enlaces del header (centro) */
+.nav-box {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.nav-box ul {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    list-style: none;
+}
+
+.nav-box ul li {
+    list-style: none;
+}
+
+.nav-box ul li a {
+    text-decoration: none;
+    color: rgba(255, 255, 255, 0.85);
+    padding-bottom: 0.2rem;
+    border-bottom: 3px solid transparent;
+    transition: 0.2s;
+    font-weight: 500;
+}
+
+.nav-box ul li a:hover,
+.nav-box ul li a.active {
+    color: white;
+    border-bottom: 3px solid white;
+}
+
+/* Parte del botón de login / usuario del header (derecha) */
+.login-btn-box {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.header-btn {
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    background-color: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    border-radius: 0.35rem;
+    padding: 0.35rem 0.75rem;
+    color: white;
+    font-size: 0.9rem;
+    transition: 0.2s ease;
+}
+
+.header-btn span {
+    font-size: 1.1rem;
+}
+
+.header-btn:hover {
+    background-color: white;
+    color: var(--element-background-color);
+}
+
+#user-name {
+    cursor: pointer;
+    color: white;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.35rem;
+    transition: background-color 0.2s ease;
+}
+
+#user-name:hover {
+    background-color: rgba(255, 255, 255, 0.14);
+}
+
+@media (max-width: 768px) {
+    header {
+        height: auto;
+        flex-wrap: wrap;
+        padding: 0.5rem 1rem;
+    }
+
+    #logo-text {
+        font-size: 0.95rem;
+    }
+}

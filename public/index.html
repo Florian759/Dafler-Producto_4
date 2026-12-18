@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tándem Dafler App</title>
+
+    <!-- Bootstrap -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+
+    <!-- Estilos de CSS -->
+    <link rel="stylesheet" href="css/header.css" />
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/footer.css" />
+
+    <!-- Fuentes e iconos externos -->
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
+    />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" />
+  </head>
+
+  <body>
+    <header>
+      <div class="logo-box">
+        <a href="#dashboard" id="brand-link">
+          <span id="logo-img" class="material-symbols-rounded">translate</span>
+          <div id="logo-text">Tándem Dafler App</div>
+        </a>
+      </div>
+
+      <nav id="main-nav" class="nav-box" aria-label="Navegación principal" hidden>
+        <ul>
+          <li><a href="#dashboard" data-view="dashboard">Dashboard</a></li>
+          <li><a href="#exchanges" data-view="exchanges">Intercambios</a></li>
+          <li><a href="#users" data-view="users" id="nav-users-link">Mi perfil</a></li>
+        </ul>
+      </nav>
+
+      <div class="login-btn-box">
+        <button id="btn-nav-login" type="button" class="header-btn">
+          <span class="material-symbols-rounded">login</span>
+          <span>Login</span>
+        </button>
+
+        <div id="user-box" class="d-none align-items-center gap-2">
+          <div id="user-name" class="d-flex align-items-center gap-2" title="Ver mi perfil">
+            <i class="bi bi-person-circle fs-5"></i>
+            <span id="user-name-text" class="fw-semibold"></span>
+            <span id="user-role-badge" class="badge text-bg-light"></span>
+          </div>
+          <button id="btn-logout" type="button" class="header-btn" title="Cerrar sesión">
+            <span class="material-symbols-rounded">logout</span>
+            <span>Salir</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- ==================== VISTA LOGIN ==================== -->
+      <section id="view-login" class="container">
+        <div class="row justify-content-center align-items-center py-5">
+          <div class="col-12 col-sm-10 col-md-7 col-lg-4 bg-white rounded shadow-sm p-4">
+            <h3 class="mb-2">Iniciar sesión</h3>
+            <p class="text-muted small mb-4">Accede con tu cuenta de Tándem Dafler para gestionar tus intercambios.</p>
+
+            <form id="login-user" novalidate>
+              <div class="mb-3">
+                <label for="login-email" class="form-label">Correo electrónico</label>
+                <input
+                  type="email"
+                  class="form-control"
+                  id="login-email"
+                  autocomplete="username"
+                  placeholder="usuario@dafler.com"
+                  required
+                />
+              </div>
+              <div class="mb-3">
+                <label for="login-password" class="form-label">Contraseña</label>
+                <input
+                  type="password"
+                  class="form-control"
+                  id="login-password"
+                  autocomplete="current-password"
+                  minlength="4"
+                  required
+                />
+              </div>
+              <button type="submit" id="btn-login-submit" class="btn btn-primary w-100">Iniciar sesión</button>
+              <div id="login-msg" role="alert" hidden></div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VISTA DASHBOARD ==================== -->
+      <section id="view-dashboard" class="container main-content" hidden>
+        <div class="main-content-header">
+          <h1>Tablón de intercambios de idiomas</h1>
+          <h2 id="dashboard-subtitle">Encuentra con quién practicar el idioma que estás aprendiendo u ofrece el tuyo.</h2>
+        </div>
+
+        <div class="main-content-index">
+          <div class="legend-group">
+            <div class="main-content-index-text">
+              <div class="dot offer"></div>
+              <p>Oferta</p>
+            </div>
+            <div class="main-content-index-text">
+              <div class="dot petition"></div>
+              <p>Petición</p>
+            </div>
+          </div>
+
+          <div class="d-flex align-items-center flex-wrap gap-2">
+            <select id="dashboard-filter-lang" class="form-select form-select-sm w-auto" aria-label="Filtrar dashboard por idioma">
+              <option value="">Todos los idiomas</option>
+            </select>
+            <span id="realtime-status" class="realtime-badge">
+              <span class="status-dot"></span>
+              <span id="realtime-status-text">Sin conexión</span>
+            </span>
+          </div>
+        </div>
+
+        <div id="dashboard-error" class="alert alert-danger mb-0" role="alert" hidden></div>
+
+        <div class="row g-4">
+          <section id="zone-available" class="col-lg-8 rounded p-2">
+            <div class="main-content-slider">
+              <div class="slider-header d-flex align-items-center justify-content-between">
+                <h3>Ofertas (<span id="offers-count">0</span>)</h3>
+              </div>
+              <div id="offers-cards" class="slider-cards-content row g-3"></div>
+            </div>
+
+            <div class="main-content-slider">
+              <div class="slider-header d-flex align-items-center justify-content-between">
+                <h3>Peticiones (<span id="petitions-count">0</span>)</h3>
+              </div>
+              <div id="petitions-cards" class="slider-cards-content row g-3"></div>
+            </div>
+          </section>
+
+          <section id="zone-selection" class="col-lg-4 border rounded p-3 shadow-sm">
+            <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+              <h3 id="selection-title" class="h5 mb-0">Mi selección</h3>
+              <button id="btn-clear-selection" type="button" class="btn btn-outline-secondary btn-sm" hidden>
+                Limpiar
+              </button>
+            </div>
+
+            <div id="selection-account-box" class="mb-3" hidden>
+              <label for="selection-account" class="form-label small text-muted mb-1">
+                Gestionar selección de la cuenta:
+              </label>
+              <select id="selection-account" class="form-select form-select-sm"></select>
+            </div>
+
+            <p id="selection-empty" class="text-muted small">
+              Arrastra aquí los intercambios que quieras guardar o reordénalos soltando uno sobre otro.
+            </p>
+            <div id="selection-cards" class="row g-3"></div>
+          </section>
+        </div>
+
+        <div class="bg-white rounded shadow-sm p-4">
+          <h3 class="h5 mb-3">Estadísticas de intercambios por idioma</h3>
+          <canvas
+            id="graphic-dashboard"
+            class="w-100"
+            role="img"
+            aria-label="Gráfico de ofertas y peticiones por idioma"
+          ></canvas>
+        </div>
+      </section>
+
+      <!-- ==================== VISTA INTERCAMBIOS ==================== -->
+      <section id="view-exchanges" class="container" hidden>
+        <div class="mb-4">
+          <h1>Intercambios</h1>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-lg-4">
+            <div class="bg-white rounded shadow-sm p-4">
+              <h3 id="exchange-form-title" class="h5 mb-3">Nuevo intercambio</h3>
+
+              <form id="form-add-exchange" novalidate>
+                <div class="mb-3">
+                  <label for="service" class="form-label">Servicio</label>
+                  <select class="form-select" id="service" required></select>
+                </div>
+
+                <div class="mb-3">
+                  <label for="title" class="form-label">Título</label>
+                  <input type="text" class="form-control" id="title" minlength="3" maxlength="120" required />
+                </div>
+
+                <div class="row mb-3">
+                  <div class="col-md-6">
+                    <label for="language" class="form-label">Idioma</label>
+                    <select class="form-select" id="language" required></select>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label for="level" class="form-label">Nivel</label>
+                    <select class="form-select" id="level" required></select>
+                  </div>
+                </div>
+
+                <div class="mb-3">
+                  <label for="modality" class="form-label">Modalidad</label>
+                  <select class="form-select" id="modality" required></select>
+                </div>
+
+                <div id="exchange-owner-group" class="mb-3" hidden>
+                  <label for="exchange-owner" class="form-label">Cuenta propietaria (admin)</label>
+                  <select class="form-select" id="exchange-owner"></select>
+                </div>
+
+                <div class="mb-3">
+                  <label for="description" class="form-label">Descripción</label>
+                  <textarea
+                    class="form-control"
+                    id="description"
+                    rows="3"
+                    minlength="3"
+                    maxlength="1000"
+                    required
+                  ></textarea>
+                </div>
+
+                <div class="mb-3">
+                  <label for="date" class="form-label">Fecha</label>
+                  <input type="date" class="form-control" id="date" required />
+                </div>
+
+                <div class="d-grid gap-2">
+                  <button type="submit" id="btn-exchange-submit" class="btn btn-primary">Añadir</button>
+                  <button type="button" id="btn-cancel-exchange-edit" class="btn btn-outline-secondary" hidden>
+                    Cancelar edición
+                  </button>
+                </div>
+              </form>
+              <div id="exchange-msg" role="alert" hidden></div>
+            </div>
+          </div>
+
+          <div class="col-lg-8">
+            <div class="bg-white rounded shadow-sm p-3 mb-4">
+              <form id="form-filter-exchanges" class="row g-2 align-items-end">
+                <div class="col-6 col-md-3">
+                  <label for="filter-service" class="form-label small mb-1">Servicio</label>
+                  <select id="filter-service" class="form-select form-select-sm">
+                    <option value="">Todos</option>
+                  </select>
+                </div>
+                <div class="col-6 col-md-3">
+                  <label for="filter-lang" class="form-label small mb-1">Idioma</label>
+                  <select id="filter-lang" class="form-select form-select-sm">
+                    <option value="">Todos</option>
+                  </select>
+                </div>
+                <div class="col-6 col-md-2">
+                  <label for="filter-level" class="form-label small mb-1">Nivel</label>
+                  <select id="filter-level" class="form-select form-select-sm">
+                    <option value="">Todos</option>
+                  </select>
+                </div>
+                <div class="col-6 col-md-2">
+                  <label for="filter-type" class="form-label small mb-1">Modalidad</label>
+                  <select id="filter-type" class="form-select form-select-sm">
+                    <option value="">Todas</option>
+                  </select>
+                </div>
+                <div id="filter-owner-group" class="col-6 col-md-4" hidden>
+                  <label for="filter-email" class="form-label small mb-1">Cuenta</label>
+                  <select id="filter-email" class="form-select form-select-sm">
+                    <option value="">Todas</option>
+                  </select>
+                </div>
+                <div class="col-6 col-md-2">
+                  <button type="button" id="btn-reset-filters" class="btn btn-outline-secondary btn-sm w-100">
+                    Limpiar
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <div class="bg-white rounded shadow-sm p-4">
+              <h3 class="h5 mb-3">
+                <span id="exchanges-list-title">Intercambios publicados</span> (<span id="count">0</span>)
+              </h3>
+
+              <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                  <thead>
+                    <tr>
+                      <th>Servicio</th>
+                      <th>Título</th>
+                      <th>Idioma</th>
+                      <th>Nivel</th>
+                      <th>Modalidad</th>
+                      <th>Usuario</th>
+                      <th>Descripción</th>
+                      <th>Fecha</th>
+                      <th>Acciones</th>
+                    </tr>
+                  </thead>
+                  <tbody id="exchange-table"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="bg-white rounded shadow-sm p-4 mt-4">
+              <h3 class="h5 mb-3">Intercambios por idioma</h3>
+              <canvas
+                id="graphic-exchanges"
+                class="w-100"
+                role="img"
+                aria-label="Gráfico de ofertas y peticiones por idioma"
+              ></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VISTA USUARIOS / MI PERFIL ==================== -->
+      <section id="view-users" class="container" hidden>
+        <div class="mb-4">
+          <h1 id="users-view-title">Mi perfil</h1>
+        </div>
+
+        <!-- Perfil del usuario actual -->
+        <div class="bg-white rounded shadow-sm p-4 mb-4">
+          <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+            <h3 class="h5 mb-0">Datos de mi cuenta</h3>
+            <span id="profile-role-badge" class="badge text-bg-secondary"></span>
+          </div>
+
+          <form id="form-profile" class="row g-3" novalidate>
+            <div class="col-md-6">
+              <label for="profile-name" class="form-label">Nombre</label>
+              <input type="text" class="form-control" id="profile-name" minlength="2" required />
+            </div>
+            <div class="col-md-6">
+              <label for="profile-email" class="form-label">Correo electrónico</label>
+              <input type="email" class="form-control" id="profile-email" disabled readonly />
+              <div class="form-text">El correo vincula tus intercambios y no se puede editar.</div>
+            </div>
+            <div class="col-md-4">
+              <label for="profile-native-lang" class="form-label">Idioma nativo</label>
+              <select class="form-select" id="profile-native-lang" required></select>
+            </div>
+            <div class="col-md-4">
+              <label for="profile-city" class="form-label">Ciudad</label>
+              <input type="text" class="form-control" id="profile-city" />
+            </div>
+            <div class="col-md-4">
+              <label for="profile-password" class="form-label">Nueva contraseña (opcional)</label>
+              <input
+                type="password"
+                class="form-control"
+                id="profile-password"
+                minlength="4"
+                autocomplete="new-password"
+                placeholder="Déjalo vacío para mantenerla"
+              />
+            </div>
+            <div class="col-12">
+              <button type="submit" class="btn btn-primary">Guardar mi perfil</button>
+            </div>
+          </form>
+          <div id="profile-msg" role="alert" hidden></div>
+        </div>
+
+        <!-- Administración de cuentas (solo admin) -->
+        <div id="admin-users-section" class="row g-4" hidden>
+          <div class="col-lg-4">
+            <div class="bg-white rounded shadow-sm p-4">
+              <h3 id="admin-user-form-title" class="h5 mb-3">Nuevo usuario</h3>
+
+              <form id="form-admin-user" novalidate>
+                <div class="mb-3">
+                  <label for="user-name-input" class="form-label">Nombre</label>
+                  <input type="text" class="form-control" id="user-name-input" minlength="2" required />
+                </div>
+                <div class="mb-3">
+                  <label for="user-email-input" class="form-label">Correo electrónico</label>
+                  <input type="email" class="form-control" id="user-email-input" required />
+                </div>
+                <div class="mb-3">
+                  <label for="user-password-input" class="form-label" id="user-password-label">Contraseña</label>
+                  <input
+                    type="password"
+                    class="form-control"
+                    id="user-password-input"
+                    minlength="4"
+                    autocomplete="new-password"
+                    required
+                  />
+                </div>
+                <div class="mb-3">
+                  <label for="user-native-lang-input" class="form-label">Idioma nativo</label>
+                  <select class="form-select" id="user-native-lang-input" required></select>
+                </div>
+                <div class="mb-3">
+                  <label for="user-city-input" class="form-label">Ciudad</label>
+                  <input type="text" class="form-control" id="user-city-input" />
+                </div>
+                <div class="mb-3">
+                  <label for="user-role-input" class="form-label">Rol</label>
+                  <select class="form-select" id="user-role-input" required>
+                    <option value="user">Usuario</option>
+                    <option value="admin">Administrador</option>
+                  </select>
+                </div>
+
+                <div class="d-grid gap-2">
+                  <button type="submit" id="btn-admin-user-submit" class="btn btn-primary">Añadir</button>
+                  <button type="button" id="btn-cancel-user-edit" class="btn btn-outline-secondary" hidden>
+                    Cancelar edición
+                  </button>
+                </div>
+              </form>
+              <div id="admin-user-msg" role="alert" hidden></div>
+            </div>
+          </div>
+
+          <div class="col-lg-8">
+            <div class="bg-white rounded shadow-sm p-4">
+              <h3 class="h5 mb-3">Usuarios registrados (<span id="users-count">0</span>)</h3>
+
+              <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                  <thead>
+                    <tr>
+                      <th>Nombre</th>
+                      <th>Email</th>
+                      <th>Rol</th>
+                      <th>Idioma nativo</th>
+                      <th>Ciudad</th>
+                      <th>Acciones</th>
+                    </tr>
+                  </thead>
+                  <tbody id="users-table"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+    <footer>
+      <p>Tándem Dafler App · Producto 4 - FP.450 Desarrollo FullStack</p>
+    </footer>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>
