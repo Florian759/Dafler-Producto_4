@@ -6,7 +6,7 @@ import { badRequest } from "../utils/AppError.js";
 /** @param {string} email @returns {Promise<{email: string, exchanges: object[]}>} */
 export async function getSelection(email) {
     const selection = await Selection.findOne({ email }).populate("exchanges").lean();
-    return { email, exchanges: (selection?.exchanges ?? []).filter((item) => item?.email === email).map(toPublic) };
+    return { email, exchanges: (selection?.exchanges ?? []).filter(Boolean).map(toPublic) };
 }
 
 /**
@@ -18,7 +18,7 @@ export async function getSelection(email) {
  */
 export async function setSelection(email, exchangeIds) {
     const ids = [...new Set(exchangeIds)];
-    const found = await Exchange.find({ _id: { $in: ids }, email }).public();
+    const found = await Exchange.find({ _id: { $in: ids } }).public();
     const byId = new Map(found.map((item) => [item.id, item]));
     const missing = ids.filter((id) => !byId.has(id));
     if (missing.length) throw badRequest(`No existen los intercambios: ${missing.join(", ")}.`);
