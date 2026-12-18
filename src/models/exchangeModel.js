@@ -32,8 +32,9 @@ exchangeSchema.post("findOneAndDelete", async function (doc) {
  * Agregación: número de ofertas y peticiones por idioma (gráfico Canvas).
  * @returns {Promise<{lang: string, offers: number, petitions: number}[]>}
  */
-exchangeSchema.statics.statsByLang = function () {
+exchangeSchema.statics.statsByLang = function (filter = {}) {
     return this.aggregate([
+        { $match: filter },
         { $group: {
             _id: "$lang",
             offers: { $sum: { $cond: [{ $eq: ["$service", "Oferta"] }, 1, 0] } },
