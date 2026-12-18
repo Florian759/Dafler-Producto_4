@@ -32,6 +32,9 @@ export function attachSockets(server) {
         notify(email, event) {
             io.to("owner:" + email).to("admins").emit(event);
         },
+        notifyAll(event) {
+            io.emit(event);
+        },
         disconnectSession(id) {
             io.in("session:" + id).disconnectSockets(true);
         },

@@ -11,15 +11,14 @@ async function accessibleExchange(id, session) {
 }
 
 export const resolvers = {
-    exchanges({ filter }, { session }) {
-        if (session.role === "admin") return exchanges.getExchanges(filter);
-        return exchanges.getExchanges({ ...filter, email: ownerEmail(session, filter?.email) });
+    exchanges({ filter }) {
+        return exchanges.getExchanges(filter);
     },
 
-    exchange: ({ id }, { session }) => accessibleExchange(id, session),
+    exchange: ({ id }) => exchanges.getExchangeById(id),
 
-    stats(_, { session }) {
-        return exchanges.getStats(session.role === "admin" ? {} : { email: session.email });
+    stats({ email }) {
+        return exchanges.getStats(email ? { email: email.trim().toLowerCase() } : {});
     },
 
     selection({ email }, { session }) {
@@ -37,21 +36,21 @@ export const resolvers = {
     async createExchange({ input }, { session, sockets }) {
         const owner = await users.getUserByEmail(ownerEmail(session, input.email));
         const item = await exchanges.createExchange(input, owner);
-        sockets.notify(owner.email, "exchanges:changed");
+        sockets.notifyAll("exchanges:changed");
         return item;
     },
 
     async updateExchange({ id, input }, { session, sockets }) {
         await accessibleExchange(id, session);
         const item = await exchanges.updateExchange(id, input);
-        sockets.notify(item.email, "exchanges:changed");
+        sockets.notifyAll("exchanges:changed");
         return item;
     },
 
     async removeExchange({ id }, { session, sockets }) {
-        const item = await accessibleExchange(id, session);
+        await accessibleExchange(id, session);
         await exchanges.removeExchange(id);
-        sockets.notify(item.email, "exchanges:changed");
+        sockets.notifyAll("exchanges:changed");
         return true;
     },
 
@@ -92,7 +91,7 @@ export const resolvers = {
         if (id === String(session.user)) throw forbidden("No puedes borrar tu propia cuenta de administrador.");
         const { user } = await users.removeUser(id);
         sockets.disconnectAccount(user.id);
-        sockets.notify(user.email, "exchanges:changed");
+        sockets.notifyAll("exchanges:changed");
         return true;
     }
 };

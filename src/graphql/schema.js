@@ -87,7 +87,7 @@ export const schema = buildSchema(`
         exchanges(filter: ExchangeFilter): [Exchange!]!
         exchange(id: ID!): Exchange
         selection(email: String): Selection!
-        stats: [LangStats!]!
+        stats(email: String): [LangStats!]!
         me: User!
         users: [User!]!
         user(id: ID!): User
