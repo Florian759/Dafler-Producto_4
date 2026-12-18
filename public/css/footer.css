@@ -1,0 +1,21 @@
+footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    z-index: 1000;
+
+    width: 100%;
+    min-height: 36px;
+    height: 5vh;
+
+    background-color: var(--element-background-color);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+footer p {
+    color: var(--subtext-color);
+    font-size: 0.85rem;
+}

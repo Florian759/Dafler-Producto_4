@@ -44,6 +44,6 @@ export async function removeExchange(id) {
 }
 
 /** @returns {Promise<{lang: string, offers: number, petitions: number}[]>} */
-export function getStats() {
-    return Exchange.statsByLang();
+export function getStats(filter) {
+    return Exchange.statsByLang(filter);
 }
